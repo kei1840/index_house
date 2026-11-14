@@ -1099,8 +1099,8 @@ header.site-header #headerDate { color: var(--muted); }
 /* Balance pass: fewer headings, stronger hierarchy */
 .hero { min-height: 540px; grid-template-columns: minmax(0,1.3fr) minmax(390px,.7fr); }
 .hero-copy { padding-top: clamp(4rem,6vw,6.5rem); padding-bottom: clamp(3rem,5vw,5rem); }
-.hero h1 { max-width: 920px; margin-top: 0; font-weight: 700; font-size: clamp(3.8rem,7vw,7.5rem); }
-.hero h1 span { font-weight: 500; }
+.hero h1 { max-width: 920px; margin-top: 0; font-weight: 700; font-size: clamp(2rem,3.8vw,3.5rem); line-height: 1.2; }
+.hero h1 span { font-weight: 500; font-size: .75rem; }
 .hero h1 em { display: block; font-style: normal; font-weight: 700; }
 .hero-settlement { min-height: 450px; }
 .metrics-row { margin-top: 4.5rem; }
@@ -1115,7 +1115,7 @@ header.site-header #headerDate { color: var(--muted); }
 
 @media (max-width: 760px) {
   .hero { grid-template-columns: 1fr; min-height: 0; }
-  .hero h1 { font-size: clamp(3.1rem,15vw,5rem); }
+  .hero h1 { font-size: clamp(1.75rem,6vw,2.5rem); }
   .hero-settlement { min-height: 340px; }
   .metrics-row { margin-top: 3rem; }
   .section-heading { grid-template-columns: 1fr; gap: .65rem; padding-top: 3.5rem; }
@@ -1136,8 +1136,8 @@ header.site-header #headerDate { color: var(--muted); }
   .dashboard { padding-left: 1rem; padding-right: 1rem; gap: 0; }
 
   .hero-copy { padding: 3.5rem 0 2rem; }
-  .hero h1 { margin-bottom: 1.25rem; font-size: clamp(2.75rem,14vw,4.4rem); line-height: .98; }
-  .hero h1 span { margin-bottom: .75rem; font-size: .18em; }
+  .hero h1 { margin-bottom: 1.25rem; font-size: clamp(1.75rem,6vw,2.5rem); line-height: 1.2; }
+  .hero h1 span { margin-bottom: .75rem; font-size: .7rem; }
   .hero-lead { max-width: 32rem; font-size: .88rem; line-height: 1.65; }
   .hero-actions { align-items: flex-start; flex-direction: column; gap: .7rem; margin-top: 1.5rem; }
   .hero-cta { min-height: 46px; padding: .75rem 1.1rem; }
@@ -1215,7 +1215,7 @@ header.site-header #headerDate { color: var(--muted); }
   .brand-name { max-width: 96px; overflow: hidden; text-overflow: ellipsis; }
   .header-action { font-size: .66rem; }
   .storage-notice { grid-template-columns: 1fr; }
-  .hero h1 { font-size: clamp(2.6rem,13.5vw,3.5rem); }
+  .hero h1 { font-size: clamp(1.5rem,6.5vw,1.75rem); }
   .hero-foot { grid-template-columns: 1fr 1fr 1fr; }
   .hero-foot b { font-size: .9rem; }
   .metric-value, .metric-card.settle .metric-value { font-size: 1.35rem; }
@@ -1408,7 +1408,7 @@ header.site-header #headerDate { color: var(--muted); }
         <div class="edit-col-title">水道・光熱</div>
         <div class="field">
           <label>電気代 (Kei払)
-            <a href="https://mypage.energy.rakuten.co.jp/contracts/top?sn=denki&cn=8077358392" target="_blank" rel="noopener" style="font-family:var(--mono);font-size:0.58rem;color:var(--accent-kei);background:rgba(192,51,94,0.08);border:1px solid rgba(192,51,94,0.2);border-radius:3px;padding:1px 5px;margin-left:5px;text-decoration:none;white-space:nowrap">楽天でんき ↗</a>
+            <a href="https://members.tokyo-gas.co.jp/top" target="_blank" rel="noopener" style="font-family:var(--mono);font-size:0.58rem;color:var(--accent-kei);background:rgba(192,51,94,0.08);border:1px solid rgba(192,51,94,0.2);border-radius:3px;padding:1px 5px;margin-left:5px;text-decoration:none;white-space:nowrap">東京ガス ↗</a>
           </label>
           <input type="number" id="e_elec" placeholder="0">
         </div>
