@@ -1432,8 +1432,9 @@ header.site-header #headerDate { color: var(--muted); }
         <div class="field"><label>Netflix</label><input type="number" id="e_netflix" placeholder="0"></div>
         <div class="field"><label>NHK</label><input type="number" id="e_nhk" placeholder="0"></div>
         <div class="field"><label>YouTube</label><input type="number" id="e_youtube" placeholder="0"></div>
-        <div class="field"><label>Apple</label><input type="number" id="e_apple" placeholder="0"></div>
+        <div class="field"><label>Apple One</label><input type="number" id="e_apple" placeholder="0"></div>
         <div class="field"><label>ABEMA</label><input type="number" id="e_abema" placeholder="1180"></div>
+        <div class="field"><label>Google AI Plus</label><input type="number" id="e_google_ai" placeholder="740"></div>
       </div>
       <div>
         <div class="edit-col-title">その他</div>
@@ -1584,8 +1585,8 @@ const SEED = [
   {y:2026,m:2,elec:61400,water:0,food:12660,food_par:70000,rent:150000,net:6000,netflix:2300,nhk:3000,youtube:1800,apple:2000,kei_other:0,miz_other:0,par_comm:10000,par_pay:130000,memo:''},
   {y:2026,m:3,elec:49656,water:15100,food:30021,food_par:70000,rent:150000,net:6000,netflix:2300,nhk:3000,youtube:1800,apple:2000,kei_other:0,miz_other:0,par_comm:10000,par_pay:130000,memo:''},
   {y:2026,m:6,elec:31190,gas:7595,water:13860,food:40360,food_par:70000,rent:150000,net:6000,netflix:2000,nhk:2000,youtube:2000,apple:2000,par_comm:10000,par_pay:250000,memo:'特記事項',rinji_items:'[{"label":"家更新","val":209000,"payer":"kei"},{"label":"火災保険","val":24000,"payer":"kei"}]'},
-  {y:2026,m:7,elec:24467,gas:6012,water:0,food:8366,food_detail:'',food_items:'[{"val":7566,"label":"ジップロック コンテナ / ジップロック スクリューロック / シン太 歯磨きガム / 洗濯槽カビ洗浄剤 / OZA SODA 炭酸水 / アースノーマット / ルイボスティー / フライパン蓋"},{"val":800,"label":"食材"}]',food_par:70000,rent:150000,net:6000,netflix:2000,nhk:2000,youtube:2000,apple:2000,abema:1180,newspaper:5000,rakuten_mobile:5000,par_comm:0,par_pay:130000,memo:'特記事項',status:'complete',revision:1},
-  {"y":2026,"m":8,"elec":41338,"gas":5073,"water":13526,"food":18084,"food_detail":"","food_items":"[{\"val\":491,\"label\":\"\"},{\"val\":379,\"label\":\"\"},{\"val\":4091,\"label\":\"\"},{\"val\":1472,\"label\":\"\"},{\"val\":1289,\"label\":\"\"},{\"val\":4659,\"label\":\"\"},{\"val\":3877,\"label\":\"\"},{\"val\":1826,\"label\":\"\"}]","food_par":70000,"rent":150000,"net":6000,"netflix":2000,"nhk":2000,"youtube":2000,"apple":2000,"abema":1180,"newspaper":5000,"rakuten_mobile":5000,"par_comm":0,"par_pay":130000,"memo":"","rinji_items":"","status":"complete","revision":1},
+  {y:2026,m:7,elec:24467,gas:6012,water:0,food:8366,food_detail:'',food_items:'[{"val":7566,"label":"ジップロック コンテナ / ジップロック スクリューロック / シン太 歯磨きガム / 洗濯槽カビ洗浄剤 / OZA SODA 炭酸水 / アースノーマット / ルイボスティー / フライパン蓋"},{"val":800,"label":"食材"}]',food_par:70000,rent:150000,net:6000,netflix:2000,nhk:2000,youtube:2000,apple:2500,google_ai:740,abema:1180,newspaper:5000,rakuten_mobile:5000,par_comm:0,par_pay:130000,memo:'特記事項',status:'complete',revision:1},
+  {"y":2026,"m":8,"elec":41338,"gas":5073,"water":13526,"food":18084,"food_detail":"","food_items":"[{\"val\":491,\"label\":\"\"},{\"val\":379,\"label\":\"\"},{\"val\":4091,\"label\":\"\"},{\"val\":1472,\"label\":\"\"},{\"val\":1289,\"label\":\"\"},{\"val\":4659,\"label\":\"\"},{\"val\":3877,\"label\":\"\"},{\"val\":1826,\"label\":\"\"}]","food_par":70000,"rent":150000,"net":6000,"netflix":2000,"nhk":2000,"youtube":2000,"apple":2500,"google_ai":740,"abema":1180,"newspaper":5000,"rakuten_mobile":5000,"par_comm":0,"par_pay":130000,"memo":"","rinji_items":"","status":"complete","revision":1},
 ];
 
 const STORAGE_KEY = 'household_v2';
@@ -1630,7 +1631,7 @@ loadHiddenFields();
 const FIELD_LABELS = {
   elec:'電気代', gas:'ガス代', water:'水道', food:'雑費', food_par:'父母食費',
   rent:'家賃', netflix:'Netflix', nhk:'NHK', youtube:'YouTube',
-  apple:'Apple', abema:'ABEMA', net:'ネット', newspaper:'新聞',
+  apple:'Apple One', abema:'ABEMA', google_ai:'Google AI Plus', net:'ネット', newspaper:'新聞',
   rakuten_mobile:'楽天モバイル', par_comm:'旧まとめ：電話・新聞',
   par_pay:'父母支払', memo:'メモ'
 };
@@ -1715,7 +1716,7 @@ function rinjiTotal(d) {
 
 // 世帯から外へ出る支出の総額。父母から受け取るpar_payは収入なので含めない。
 function totalExpense(d) {
-  return ['rent','net','elec','gas','water','food','food_par','netflix','nhk','youtube','apple','abema','newspaper','rakuten_mobile','par_comm']
+  return ['rent','net','elec','gas','water','food','food_par','netflix','nhk','youtube','apple','abema','google_ai','newspaper','rakuten_mobile','par_comm']
     .reduce((sum, key) => sum + Math.max(0, num(d[key])), 0) + rinjiTotal(d);
 }
 
@@ -1916,7 +1917,7 @@ function setupPdfAttachments() {
 function calcSettle(d) {
   let mizTotal = num(d.rent) + num(d.net);
   let keiTotal = num(d.elec) + num(d.gas) + num(d.water) + num(d.food) +
-    num(d.netflix) + num(d.nhk) + num(d.youtube) + num(d.apple) + num(d.abema) +
+    num(d.netflix) + num(d.nhk) + num(d.youtube) + num(d.apple) + num(d.abema) + num(d.google_ai) +
     num(d.newspaper) + num(d.rakuten_mobile) + num(d.par_comm);
   // 臨時支出（月ごと）
   const rinji = parseItems(d.rinji_items);
@@ -1953,7 +1954,7 @@ function getAll() {
     const defaults = previous
       ? { ...previous, memo:'', food_detail:'', food_items:'', rinji_items:'' }
       : { elec:0, gas:0, water:0, food:0, food_par:70000, rent:150000,
-          net:6000, netflix:0, nhk:0, youtube:0, apple:0, abema:0,
+          net:6000, netflix:0, nhk:0, youtube:0, apple:0, abema:0, google_ai:0,
           newspaper:0, rakuten_mobile:0,
           par_comm:10000, par_pay:130000, memo:'', food_detail:'', food_items:'', rinji_items:'' };
     previous = { ...defaults, ...values, y: row.y, m: row.m };
@@ -2278,7 +2279,7 @@ function loadEdit() {
   const prevMonth = all.slice().reverse().find(d => d.y < y || (d.y === y && d.m < m));
   const base = found || (prevMonth ? { ...prevMonth, memo: '', food_detail: '' } : {});
   const isNew = !found;
-  const fields = ['elec','gas','water','food','food_par','rent','netflix','nhk','youtube','apple','abema','net','newspaper','rakuten_mobile','par_comm','par_pay'];
+  const fields = ['elec','gas','water','food','food_par','rent','netflix','nhk','youtube','apple','abema','google_ai','net','newspaper','rakuten_mobile','par_comm','par_pay'];
   fields.forEach(f => {
     const el = document.getElementById('e_'+f);
     if (el) el.value = base[f] !== undefined ? base[f] || '' : '';
@@ -2318,7 +2319,7 @@ function formNumber(id, fallback = 0) {
 }
 
 function readFormData(status = 'draft') {
-  const fields = ['elec','gas','water','food','food_par','rent','netflix','nhk','youtube','apple','abema','net','newspaper','rakuten_mobile','par_comm','par_pay'];
+  const fields = ['elec','gas','water','food','food_par','rent','netflix','nhk','youtube','apple','abema','google_ai','net','newspaper','rakuten_mobile','par_comm','par_pay'];
   const data = { memo: document.getElementById('e_memo')?.value || '' };
   fields.forEach(field => { data[field] = formNumber(`e_${field}`); });
   data.food_detail = document.getElementById('e_food_detail')?.value.trim() || '';
@@ -2345,6 +2346,7 @@ function updatePreview() {
     youtube: formNumber('e_youtube'),
     apple: formNumber('e_apple'),
     abema: formNumber('e_abema'),
+    google_ai: formNumber('e_google_ai'),
     newspaper: formNumber('e_newspaper'),
     rakuten_mobile: formNumber('e_rakuten_mobile'),
     par_comm: formNumber('e_par_comm'),
@@ -2397,7 +2399,7 @@ function updatePreview() {
   }
 }
 
-['e_elec','e_gas','e_water','e_food','e_food_par','e_rent','e_netflix','e_nhk','e_youtube','e_apple','e_abema','e_net','e_newspaper','e_rakuten_mobile','e_par_comm','e_par_pay'].forEach(id => {
+['e_elec','e_gas','e_water','e_food','e_food_par','e_rent','e_netflix','e_nhk','e_youtube','e_apple','e_abema','e_google_ai','e_net','e_newspaper','e_rakuten_mobile','e_par_comm','e_par_pay'].forEach(id => {
   const el = document.getElementById(id);
   if (el) el.addEventListener('input', () => { updatePreview(); scheduleDraftSave(); });
 });
