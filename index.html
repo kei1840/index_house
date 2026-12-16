@@ -1518,6 +1518,29 @@ header.site-header #headerDate { color: var(--muted); }
     </div>
   </div>
 
+  <!-- AMAZON/RAKUTEN SHARED SETTLE -->
+  <div class="card table-card" id="shared-settle-card" style="margin-top:1.5rem">
+    <div id="sharedSettleToggle" onclick="toggleSharedSettle()" style="cursor:pointer;user-select:none;display:flex;align-items:center;gap:0.75rem;margin-bottom:0.75rem;">
+      <span style="font-family:var(--sans);font-size:0.88rem;font-weight:500;color:var(--text);letter-spacing:.02em">共通購入品 精算（Amazon・楽天）</span>
+      <span id="sharedSettleArrow" style="font-size:0.72rem;color:var(--accent-settle);font-family:var(--mono);border:1px solid rgba(107,79,216,0.3);border-radius:4px;padding:1px 8px;">▼ 開く</span>
+    </div>
+    <div id="sharedSettleWrap" style="max-height:0;opacity:0;overflow:hidden;transition:max-height 0.35s ease,opacity 0.25s ease">
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>対象月</th>
+          <th>購入先</th>
+          <th>共通品合計</th>
+          <th>妻負担(50%)</th>
+          <th>本人負担</th>
+        </tr>
+      </thead>
+      <tbody id="sharedSettleBody"></tbody>
+    </table>
+    <div id="sharedSettleTotal" style="margin-top:0.75rem;font-family:var(--mono);font-size:0.78rem;color:var(--muted);text-align:right"></div>
+    </div>
+  </div>
+
   <!-- TABLE -->
   <div class="card table-card">
     <div id="tableToggle" onclick="toggleTable()" style="cursor:pointer;user-select:none;display:flex;align-items:center;gap:0.75rem;margin-bottom:0.75rem;">
@@ -1587,6 +1610,12 @@ const SEED = [
   {y:2026,m:6,elec:31190,gas:7595,water:13860,food:40360,food_par:70000,rent:150000,net:6000,netflix:2000,nhk:2000,youtube:2000,apple:2000,par_comm:10000,par_pay:250000,memo:'特記事項',rinji_items:'[{"label":"家更新","val":209000,"payer":"kei"},{"label":"火災保険","val":24000,"payer":"kei"}]'},
   {y:2026,m:7,elec:24467,gas:6012,water:0,food:8366,food_detail:'',food_items:'[{"val":7566,"label":"ジップロック コンテナ / ジップロック スクリューロック / シン太 歯磨きガム / 洗濯槽カビ洗浄剤 / OZA SODA 炭酸水 / アースノーマット / ルイボスティー / フライパン蓋"},{"val":800,"label":"食材"}]',food_par:70000,rent:150000,net:6000,netflix:2000,nhk:2000,youtube:2000,apple:2500,google_ai:740,abema:1180,newspaper:5000,rakuten_mobile:5000,par_comm:0,par_pay:130000,memo:'特記事項',status:'complete',revision:1},
   {"y":2026,"m":8,"elec":41338,"gas":5073,"water":13526,"food":18084,"food_detail":"","food_items":"[{\"val\":491,\"label\":\"\"},{\"val\":379,\"label\":\"\"},{\"val\":4091,\"label\":\"\"},{\"val\":1472,\"label\":\"\"},{\"val\":1289,\"label\":\"\"},{\"val\":4659,\"label\":\"\"},{\"val\":3877,\"label\":\"\"},{\"val\":1826,\"label\":\"\"}]","food_par":70000,"rent":150000,"net":6000,"netflix":2000,"nhk":2000,"youtube":2000,"apple":2500,"google_ai":740,"abema":1180,"newspaper":5000,"rakuten_mobile":5000,"par_comm":0,"par_pay":130000,"memo":"","rinji_items":"","status":"complete","revision":1},
+  {y:2026,m:12,elec:16388,gas:10761,water:0,food:0,food_par:70000,rent:150000,net:6000,netflix:2000,nhk:2000,youtube:2000,apple:2500,google_ai:740,abema:1180,newspaper:5000,rakuten_mobile:5000,par_comm:0,par_pay:130000,memo:'楽天12月請求分（電気:10/2-11/1・ガス:11/12-12/9）'},
+];
+
+// Amazon・楽天 共通購入品精算データ
+const SHARED_SETTLE = [
+  {ym:'2026-11', shop:'Amazon', total:28279, miz:14140, own:14139},
 ];
 
 const STORAGE_KEY = 'household_v2';
@@ -2687,6 +2716,39 @@ function toggleTable() {
   }
 }
 
+function toggleSharedSettle() {
+  const wrap = document.getElementById('sharedSettleWrap');
+  const arrow = document.getElementById('sharedSettleArrow');
+  const isOpen = wrap.style.maxHeight && wrap.style.maxHeight !== '0px';
+  if (isOpen) {
+    wrap.style.maxHeight = '0px';
+    wrap.style.opacity = '0';
+    arrow.innerHTML = '▼ 開く';
+  } else {
+    wrap.style.maxHeight = wrap.scrollHeight + 'px';
+    wrap.style.opacity = '1';
+    arrow.innerHTML = '▲ 閉じる';
+  }
+}
+
+function renderSharedSettle() {
+  const tbody = document.getElementById('sharedSettleBody');
+  if (!tbody) return;
+  const rows = [...SHARED_SETTLE].sort((a,b) => b.ym.localeCompare(a.ym));
+  tbody.innerHTML = rows.map(r => `
+    <tr>
+      <td>${r.ym}</td>
+      <td style="font-family:var(--mono);font-size:0.78rem">${r.shop}</td>
+      <td style="text-align:right">¥${fmt(r.total)}</td>
+      <td style="text-align:right;color:var(--accent-miz,#4f86c6)">¥${fmt(r.miz)}</td>
+      <td style="text-align:right">¥${fmt(r.own)}</td>
+    </tr>`).join('');
+  const totMiz = rows.reduce((s,r)=>s+r.miz,0);
+  const totOwn = rows.reduce((s,r)=>s+r.own,0);
+  document.getElementById('sharedSettleTotal').innerHTML =
+    `年間累計　妻負担 <strong>¥${fmt(totMiz)}</strong>　本人負担 <strong>¥${fmt(totOwn)}</strong>`;
+}
+
 const TEST_KEY = 'household_test_backup';
 
 function exportBackup() {
@@ -2973,6 +3035,7 @@ function setupMonthlyWorkflow() {
   setupMonthlyWorkflow(); setupEditDropdowns(); setupAdders(); setupFieldDeleteButtons(); setupPdfAttachments(); setupBackupControls(); applyHiddenFields();
   renderRinjiItems(); loadEdit();
   refreshDashboard();
+  renderSharedSettle();
 })();
 
 </script>
